@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="bilimser.jpeg" type="image/x-icon">
+    <link rel="shortcut icon" href="images/Bilimser_favicon.jpeg" type="image/x-icon">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilimser</title>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <nav class="main-nav">
+                <a href="index.html">
+                    <img src="bilimser.jpeg" class="" alt="Bilimser "> </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                    <li><a href="hakkımızda.html">Hakkımızda</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero" id="ana-sayfa">
+            <div class="hero-content">
+                <h1>Bilimser Bilişim Teknolojileri</h1>
+                <p>Geleceğin teknolojisini bugünle buluşturuyoruz. İşletmenizi bir adım öne taşıyın.</p>
+                <a href="#hizmetler" class="cta-button">Hizmetlerimizi Keşfedin</a>
+            </div>
+        </section>
+        <div class="header-container" style="padding-top: 3rem; padding-bottom: 3rem; text-align: center;"> 
+            
+            <h3 class="sayaclar-ana-baslik">Sayısal Verilerle, Bilimser Bilişim Teknolojileri</h3> <div class="sayaclar">
+                <div class="sayac-kutu">
+                    <div class="sayi-grup">
+                        <span class="arti">+</span><span class="sayi" data-hedef="15" data-sure="2000">0</span>
+                    </div>
+                    <p class="aciklama">Uzman Çalışan Kadrosu</p> 
+                </div>
+                <div class="sayac-kutu">
+                    <div class="sayi-grup">
+                        <span class="arti">+</span><span class="sayi" data-hedef="1000" data-sure="2000">0</span>
+                    </div>
+                    <p class="aciklama">Kusursuz Tamamlanan Proje</p>
+                </div>
+                <div class="sayac-kutu">
+                    <div class="sayi-grup">
+                        <span class="arti">+</span><span class="sayi" data-hedef="500" data-sure="2000">0</span>
+                    </div>
+                    <p class="aciklama">Çalışılan Firma</p>
+                </div>
+            </div>
+        </div>
+        <section class="services" id="hizmetler">
+            <div class="header-container">
+                <h2>Çözüm Alanlarımız</h2>
+                <div class="card-grid">
+                    <div class="service-card">
+                        <i class="icon-corporate"></i>
+                        <h3>Kurumsal Çözümler</h3>
+                        <p>İş akışlarınızı optimize eden, verimliliği artıran ve maliyetleri düşüren çözümler.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="icon-software"></i>
+                        <h3>7/24 Uzaktan Destek</h3>
+                        <p>Bilgisayar ağlarını, yazılımları, sistemleri, sesli ve görüntülü iletişim araçlarını yönetip
+                            aktif ve sorunsuz bir şekilde çalışmasını sağlar.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="icon-security"></i>
+                        <h3>Güvenlik Teknolojileri</h3>
+                        <p>Veri güvenliği, siber tehditlere karşı koruma ve altyapı güvenliği çözümleri.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="header-container footer-content">
+            <div class="footer-col about">
+                <img src="bilimser.jpeg" class="footer-" alt="Bilimser ">
+                <p>Bilimser, geleceğin teknolojisini tasarlayan yenilikçi çözümler sunar. </p>
+            </div>
+            <div class="footer-col links">
+                <h4>Hızlı Bağlantılar</h4>
+                <ul>
+                    <li><a href="#ana-sayfa">Ana Sayfa</a></li>
+                    <li><a href="#hakkimizda">Hakkımızda</a></li>
+                    <li><a href="#hizmetler">Hizmetler</a></li>
+                    <li><a href="#iletisim">İletişim</a></li>
+                </ul>
+            </div>
+            <div class="footer-col contact">
+                <h4>Bize Ulaşın</h4>
+                <p>📍 Adres : 1370 Sk. No:42 Yalay İş Merkezi D:206-204 Montrö - İZMİR / TÜRKİYE</p>
+                <p>📧 E-posta: info@bilimser.com.tr</p>
+                <p>📞 Telefon: (232) 441 59 49</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Bilimser Bilişim Teknolojileri Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+    <script>
+        function sayacAnimasyonuBaslat(element) {
+            const hedef = parseInt(element.getAttribute('data-hedef'));
+            const sure = parseInt(element.getAttribute('data-sure'));
+            let mevcutSayi = 0;
+            const artis = hedef / (sure / 10);
+            const interval = setInterval(() => {
+                mevcutSayi += artis;
+                if (mevcutSayi < hedef) {
+                    element.textContent = Math.floor(mevcutSayi);
+                } else {
+                    element.textContent = hedef;
+                    clearInterval(interval);
+                }
+            }, 10);
+        }
+        const sayiElementleri = document.querySelectorAll('.sayi');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.5 
+        };
+        const sayacObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    sayacAnimasyonuBaslat(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        sayiElementleri.forEach(sayi => {
+            sayacObserver.observe(sayi);
+        });
+    </script>
+</body>
+</html>
